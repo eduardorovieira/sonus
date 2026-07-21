@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+:root {
+    --cor-standard: #fffcf2;
+    --cor-destaque: #3d348b;
+    --cor-destaque-transparente: #3d348b36;
+    --texto-standard: #252422;
+    --texto-secundario: #fffcf2;
+    --sombra: #0000003f;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; /* isso aqui está removendo o destaque azul claro que aparece quando eu clico em algum botão ou outros elementos tocaveis/clicaveis em dispositivos com tela touch */
+    transition: background-color 0.8s, color 0.8s;
+}
+
+body {
+    min-width: 100%;
+    font-family: "Roboto", sans-serif;
+    background-color: var(--cor-standard);
+    color: var(--texto-standard);
+    margin-bottom: 80px; /* Espaço para o footer fixo */
+}
+
+header {
+    background-color: var(--cor-primaria-escura);
+    color: var(--texto-standard);
+    padding: 10px;
+    text-align: left;
+    padding-bottom: 1.5rem;
+    box-shadow: 3px 3px 10px #0000003f;
+    min-width: 100%
+}
+#theme {
+    border-radius: 50%;
+    background-color: var(--cor-secundaria-escura);
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+#theme-button {
+    border-radius: 50%;
+    background: var(--cor-destaque);
+    border: none;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    transform: scale(0.95);
+    align-self: center;
+}
+
+#theme-button > svg {
+    width: 20px;
+    height: 20px;
+}
+
+#theme-button:active, #theme-button > svg:active {
+    transform: scale(0.90);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.logo {
+    max-width: 60px;
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+    background-color: none;
+    min-width: 5%;
+}
+header h1 {
+    margin-bottom: 5px;
+    font-size: clamp(1.5rem, 4rem);
+}
+
+header p {
+    font-size: clamp(0.4rem, 1rem, 1.5rem);
+    color: var(--texto-standard);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+hgroup {
+    margin: 0.5rem 0;
+    display: flex;
+    gap: 1rem;
+    margin: auto;
+    align-items: center;
+    justify-content: center;
+
+}
+
+nav {
+    background-color: var(--cor-destaque-transparente);
+    padding: 10px;
+    border-radius: 20px;
+    overflow-x: auto;
+    display: flex;
+    max-width: 95vw;
+    margin: auto;
+    scrollbar-width: none;
+    justify-content: start;
+    box-shadow: 1px 1px 1px var(--sombra);
+}
+
+nav button {
+    background-color: var(--cor-standard);
+    color: var(--texto-standard);
+    border: none;
+    padding: 10px 15px;
+    margin-right: 10px;
+    cursor: pointer;
+    border-radius: 16px;
+    
+}
+
+
+h3, span, button {
+        font-size: clamp(0.8rem, 1.5vh, 1.2rem);
+    }
+
+.ativo {
+    background-color: var(--cor-destaque);
+    color: var(--texto-secundario);
+    font-weight: normal;
+    transform: scale(1.01);
+    transition: 0.3s;
+    box-shadow: inset 0 0 3px var(--sombra);
+    
+}
+
+.ativo:hover {
+    transform: scale(1.02);
+    transition: 0.5s;
+    box-shadow: inset 0 0 3px var(--sombra);
+}
+
+#grade-sons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-width: 95vw;
+    margin: auto;
+    margin-top: 10px;
+}
+
+.card {
+    gap: 1rem;
+    border-radius: 10px;
+    padding: 5px;
+    text-align: left;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: center;
+    background-color: var(--cor-destaque-transparente);
+    color: var(--texto-standard);
+    font-size: 0.9rem;
+    box-shadow: 1px 1px 1px var(--sombra);
+}
+
+.card-ativo {
+    background-color: var(--cor-destaque);
+    color: var(--texto-secundario);
+    transform: scale(1.01);
+    transition: 0.3s;
+}
+
+
+.card:hover {
+    transform: scale(1.01);
+    transition: 0.3s;
+    box-shadow: inset 0 0 3px var(--sombra);
+}
+
+.info {
+    flex-grow: 1;
+}
+
+
+.card img {
+    flex-shrink: 0;
+    min-width: 70px;
+    max-width: 70px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+footer {
+    background-color: var(--cor-destaque);
+    backdrop-filter: blur(10px);
+    color: rgb(255, 254, 254);
+    padding: 6px 8px;
+    text-align: left;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    width: fit-content;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+    max-width: 90vw;
+    margin-bottom: 10px;
+    border-radius: 50px;
+    transform: translateX(-50%) translateY(0);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1000;
+    white-space: nowrap;
+    overflow: hidden;
+    box-shadow: 3px 5px 10px #0000003f;
+}
+
+footer p {
+    background-color: var(--cor-destaque-transparente);
+    border-radius: 50px;
+    padding: 15px;
+    justify-content: center;
+    text-wrap: nowrap;
+    backdrop-filter: blur(10px);
+    font-weight: normal;
+
+}
+
+
+audio {
+    display: none;
+}
+
+.play-button {
+    background-color: var(--cor-destaque);
+    background-size: cover;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+}
+
+.play-button:active {
+    transform: scale(0.90);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.oculto {
+    transform: translateX(-50%) translateY(150%);
+}
+
+@media screen and (min-width: 600px) {
+    header h1 {
+        font-size: 4rem;
+    }
+
+    #grade-sons {
+        max-width: 85vw;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    header p {
+        font-size: 1.5rem;
+    }
+
+    .card img {
+        max-width: 100px;
+    }
+
+    .card {
+        font-size: clamp(0.4rem, 2vw, 1.2rem);
+    }
+    
+}
+
+@media screen and (min-width: 900px) {
+    nav {
+        max-width: 80vw;
+    }
+
+    #grade-sons {
+        max-width: 85vw;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    
+    .card img {
+        max-width: 100px;
+        font-size: clamp(0.4rem, 1vh);
+    }
+}
+
+/*dark mode*/
+body.dark {
+    --cor-standard: #252422;
+    --cor-destaque: #3d348b;
+    --cor-destaque-transparente: #3d348b36;
+    --texto-standard: #fffcf2;
+    --texto-secundario: #fffcf2;
+    --sombra: #f8f6f62d;
+}
