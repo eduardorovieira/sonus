@@ -95,7 +95,7 @@ function Footer({ selectedSong }) {
     newPlayer.load();
 
     newPlayer.onloadedmetadata = () => {
-      newPlayer.currentTime = 2;
+      newPlayer.currentTime = 0;
       newPlayer.volume = 0;
       
       newPlayer.play().then(() => {
@@ -110,7 +110,7 @@ function Footer({ selectedSong }) {
   // função para configurar o loop infinito com o fade entre os players
   function setLoopFade(player) {
     player.ontimeupdate = () => {
-      const fadeDuration = 4;
+      const fadeDuration = 2;
 
       if (player.duration > 0 && player.currentTime >= player.duration - fadeDuration) {
         player.ontimeupdate = null;
@@ -130,7 +130,7 @@ function Footer({ selectedSong }) {
       setIsPlaying(false);
     } else {
       try {
-        if (acttiveAudio && activeAudio.src) {
+        if (activeAudio && activeAudio.src) {
           await activeAudio.play();
           setIsPlaying(true);
         }
@@ -150,8 +150,6 @@ function Footer({ selectedSong }) {
     resetPlayers();
 
     audio1.src = selectedSongData.audio;
-    audio2Ref.current.src = selectedSongData.audio;
-
     audio1.load();
 
     audio1.play().then(() => {
@@ -182,7 +180,7 @@ function Footer({ selectedSong }) {
         </button>
         
         <audio ref={audio1Ref} src={selectedSongData.audio} controls preload="auto"></audio>
-        <audio ref={audio2Ref} src={selectedSongData.audio} controls preload="auto"></audio>
+        <audio ref={audio2Ref} controls preload="auto"></audio>
         
         <p className="nome-som">{selectedSongData.title}</p>
       </div>
