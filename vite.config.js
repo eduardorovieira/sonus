@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { RangeRequestsPlugin } from 'workbox-range-requests';
 
 
 // https://vite.dev/config/
@@ -28,7 +29,8 @@ export default defineConfig({
           handler: 'CacheFirst',
           options: {
             cacheName: 'sonus-audios',
-            expiration: { maxAgeSeconds: 60 * 60 * 24 * 30 }
+            expiration: { maxAgeSeconds: 60 * 60 * 24 * 30 },
+            plugins: [new RangeRequestsPlugin()]
           }
         }]
       }
