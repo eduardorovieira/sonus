@@ -95,7 +95,7 @@ function Footer({ selectedSong }) {
     newPlayer.load();
 
     newPlayer.onloadedmetadata = () => {
-      newPlayer.currentTime = 0;
+      newPlayer.currentTime = 1;
       newPlayer.volume = 0;
       
       newPlayer.play().then(() => {
@@ -110,7 +110,7 @@ function Footer({ selectedSong }) {
   // função para configurar o loop infinito com o fade entre os players
   function setLoopFade(player) {
     player.ontimeupdate = () => {
-      const fadeDuration = 2;
+      const fadeDuration = 3;
 
       if (player.duration > 0 && player.currentTime >= player.duration - fadeDuration) {
         player.ontimeupdate = null;

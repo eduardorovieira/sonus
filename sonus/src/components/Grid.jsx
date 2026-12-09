@@ -1,6 +1,3 @@
-import Footer from "./Footer";
-
-
 function Grid({songs, index, onSongClick, selectedSong, handlePlayPause}) {
     return (
         <section id="grade-sons">
