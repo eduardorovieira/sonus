@@ -1,9 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
-import Grid from './Grid';
 import PlayButtonIcon from '../icons/PlayButtonIcon';
 import PauseButtonIcon from '../icons/PauseButtonIcon';
 
-function Footer({ selectedSong }) {
+function Footer({ selectedSong}) {
   // refs para os dois elementos de audio
   const audio1Ref = useRef(null);
   const audio2Ref = useRef(null);
@@ -14,7 +13,6 @@ function Footer({ selectedSong }) {
 
   // estado para controlar se o áudio está tocando ou pausado
   const [isPlaying, setIsPlaying] = useState(false);
-
 
   // dados do som selecionado
   const selectedSongData = {
@@ -174,8 +172,8 @@ function Footer({ selectedSong }) {
       cancelado = true;
       if (blobUrl) {
         URL.revokeObjectURL(blobUrl);
-        resetPlayers();
       };
+      resetPlayers();
     };
 
   }, [selectedSong]);
@@ -193,7 +191,7 @@ function Footer({ selectedSong }) {
           {isPlaying ? <PauseButtonIcon /> : <PlayButtonIcon />}
         </button>
         
-        <audio ref={audio1Ref} src={selectedSongData.audio} controls preload="auto"></audio>
+        <audio ref={audio1Ref} controls preload="auto"></audio>
         <audio ref={audio2Ref} controls preload="auto"></audio>
         
         <p className="nome-som">{selectedSongData.title}</p>

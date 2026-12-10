@@ -1,4 +1,4 @@
-import {useState, useRef, useEffect, useLayoutEffect} from 'react';
+import {useState, useEffect, useLayoutEffect} from 'react';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Grid from './components/Grid';
@@ -35,11 +35,12 @@ const urlApi = "https://firestore.googleapis.com/v1/projects/sonus-openapi/datab
     
   }
 
-  useLayoutEffect(() => {
+  useLayoutEffect(() => { //aplica o tema antes da renderização
     document.body.classList.toggle('dark', theme === 'dark');
     localStorage.setItem('theme', theme);
   }, [theme]);
 
+  //busca os sons na API do Firebase e atualiza os estados allSongs e filteredSongs
   useEffect (() => {
 
     async function fetchSongs() {
@@ -63,6 +64,7 @@ const urlApi = "https://firestore.googleapis.com/v1/projects/sonus-openapi/datab
 
       function handleSongClick(song) {
         setSelectedSong(song);
+
         
       }
   //função utilizada pelo navbar para filtar os sons por categoria
