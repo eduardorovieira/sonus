@@ -149,20 +149,33 @@ function Footer({ selectedSong }) {
 
     resetPlayers();
 
-    
-    audio1.src = selectedSongData.audio;
-    audio1.load();
+    let cancelado = false;
+    let blobUrl = null;
 
-    audio1.play().then(() => {
+    fetch(selectedSongData.audio)
+    .then((resposta) => resposta.blob())
+    .then((blob) => {
+      if (cancelado) return;
+      blobUrl = URL.createObjectURL(blob);
+      audio1.src = blobUrl;
+      audio1.load();
+      return audio1.play();
+    })
+    .then(() => {
       setIsPlaying(true);
       setLoopFade(audio1);
-    }).catch((error) => {
-      console.error("Erro ao reproduzir o áudio inicial:", error);
+    })
+    .catch((error) => {
+      console.error("Erro ao reproduzir o áudio:", error);
       setIsPlaying(false);
-    });
-
+    })
+    
     return () => {
-      resetPlayers();
+      cancelado = true;
+      if (blobUrl) {
+        URL.revokeObjectURL(blobUrl);
+        resetPlayers();
+      };
     };
 
   }, [selectedSong]);
