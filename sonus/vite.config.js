@@ -29,8 +29,7 @@ export default defineConfig({
           handler: 'CacheFirst',
           options: {
             cacheName: 'sonus-audios',
-            expiration: { maxAgeSeconds: 60 * 60 * 24 * 30 },
-            plugins: [new RangeRequestsPlugin()]
+            expiration: { maxAgeSeconds: 60 * 60 * 24 * 30 }
           }
         }]
       }

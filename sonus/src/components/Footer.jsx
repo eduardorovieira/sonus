@@ -149,6 +149,7 @@ function Footer({ selectedSong }) {
 
     resetPlayers();
 
+    
     audio1.src = selectedSongData.audio;
     audio1.load();
 
