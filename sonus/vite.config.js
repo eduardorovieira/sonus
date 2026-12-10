@@ -1,7 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
-import { RangeRequestsPlugin } from 'workbox-range-requests';
 
 
 // https://vite.dev/config/
