@@ -78,7 +78,7 @@ header {
 }
 header h1 {
     margin-bottom: 5px;
-    font-size: clamp(1.5rem, 4rem);
+    font-size: clamp(1.5rem, 4rem, 4rem);
 }
 
 header p {
@@ -194,7 +194,7 @@ h3, span, button {
 }
 
 footer {
-    background-color: none;
+    background-color: transparent;
     padding: 6px 8px;
     text-align: left;
     position: fixed;
@@ -234,8 +234,7 @@ footer p {
     padding: 15px;
     justify-content: center;
     text-wrap: nowrap;
-    backdrop-filter: blur(10px);
-    font-weight: normal;
+    font-weight: bold;
 
 }
 
@@ -302,7 +301,7 @@ audio {
     
     .card img {
         max-width: 100px;
-        font-size: clamp(0.4rem, 1vh);
+        font-size: clamp(0.4rem, 1vh, 1.2rem);
     }
 }
 

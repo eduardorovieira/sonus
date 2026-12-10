@@ -1,11 +1,8 @@
-import React from 'react'
 import nebula from '../assets/nebula.png';
 import NavBar from './NavBar';
-import App from '../App';
 import DarkModeIcon from '../icons/DarkModeIcon';
 import LightModeIcon from '../icons/LightModeIcon';
 
-import { useState, useEffect } from 'react';
 
 function Header ({theme, setTheme, filterSongsByCategory}) {
 

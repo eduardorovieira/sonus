@@ -1,4 +1,4 @@
-function Grid({songs, index, onSongClick, selectedSong, handlePlayPause}) {
+function Grid({songs, onSongClick}) {
     return (
         <section id="grade-sons">
             {songs.map(song => {               
