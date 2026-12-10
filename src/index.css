@@ -195,8 +195,6 @@ h3, span, button {
 
 footer {
     background-color: none;
-    backdrop-filter: blur(10px);
-    color: rgb(255, 254, 254);
     padding: 6px 8px;
     text-align: left;
     position: fixed;
@@ -220,6 +218,7 @@ footer {
 
 footer .footer-content {
     background-color: var(--cor-destaque);
+    backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     gap: 10px;
