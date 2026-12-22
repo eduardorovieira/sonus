@@ -171,6 +171,7 @@ h3, span, button {
     color: var(--texto-secundario);
     transform: scale(1.01);
     transition: 0.3s;
+    margin: 0.5px ;
 }
 
 
@@ -229,13 +230,12 @@ footer .footer-content {
     box-shadow: 3px 5px 10px #0000003f;
 }
 footer p {
-    background-color: var(--cor-destaque-transparente);
+    color: var(--texto-secundario);
     border-radius: 50px;
     padding: 15px;
     justify-content: center;
     text-wrap: nowrap;
-    font-weight: bold;
-
+    font-weight: normal;
 }
 
 

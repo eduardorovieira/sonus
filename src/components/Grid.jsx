@@ -1,4 +1,4 @@
-function Grid({songs, onSongClick}) {
+function Grid({songs, onSongClick, selectedSong}) {
     return (
         <section id="grade-sons">
             {songs.map(song => {               
@@ -14,7 +14,7 @@ function Grid({songs, onSongClick}) {
 
 
                 return (
-                    <article key={info.id} className="card" onClick={() => onSongClick(song)}>
+                    <article key={info.id} className={selectedSong?.name === song.name ? "card card-ativo" : "card"} onClick={() => onSongClick(song)}>
                         <img 
                         src={info.image} 
                         alt={`Capa de ${info.title}`} className="card-capa" />

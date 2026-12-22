@@ -71,7 +71,7 @@ const urlApi = "https://firestore.googleapis.com/v1/projects/sonus-openapi/datab
   return (  
     <>
         <Header   theme={theme} setTheme={setTheme}  filterSongsByCategory={filterSongsByCategory} />
-        <Grid songs={filteredSongs} onSongClick={handleSongClick} />
+        <Grid songs={filteredSongs} onSongClick={handleSongClick} selectedSong={selectedSong} />
         <Footer selectedSong={selectedSong} />
     </>
   )
