@@ -45,7 +45,7 @@ const urlApi = "https://firestore.googleapis.com/v1/projects/sonus-openapi/datab
 
     async function fetchSongs() {
       try {
-        const response = await fetch(urlApi);
+        const response = await fetch(urlApi, {cache: 'no-cache'});
         const data = await response.json();
 
         if (data.documents) {

@@ -23,6 +23,8 @@ export default defineConfig({
         ]
       },
       workbox: {
+        globIgnores: ['**/index.html'],
+        cleanupOutdatedCaches: true,
         runtimeCaching: [{
           urlPattern: /^https:\/\/firebasestorage\.googleapis\.com\/.*/i,
           handler: 'CacheFirst',
