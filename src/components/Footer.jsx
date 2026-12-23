@@ -205,8 +205,8 @@ function Footer({ selectedSong}) {
           {isPlaying ? <PauseButtonIcon /> : <PlayButtonIcon />}
         </button>
         
-        <audio ref={audio1Ref} controls preload="auto"></audio>
-        <audio ref={audio2Ref} controls preload="auto"></audio>
+        <audio ref={audio1Ref} preload="auto"></audio>
+        <audio ref={audio2Ref} preload="auto"></audio>
         
         <p key={selectedSongData.title} className="nome-som">{selectedSongData.title}</p>
       </div>
