@@ -178,6 +178,20 @@ function Footer({ selectedSong}) {
 
   }, [selectedSong]);
 
+    useEffect(() => {
+    if (!('mediaSession' in navigator) || !selectedSong) return;
+
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: selectedSongData.title,
+      artist: 'SONUS',
+      artwork: selectedSongData.image ? [{ src: selectedSongData.image, sizes: '512x512', type: 'image/png' }] : []
+  });
+
+    navigator.mediaSession.setActionHandler('play', handlePlayPause);
+    navigator.mediaSession.setActionHandler('pause', handlePlayPause);
+
+}, [selectedSong]);
+
   //conteudo html do footer
   return (
     <footer className={selectedSong === null ? "oculto" : ""}>
@@ -194,7 +208,7 @@ function Footer({ selectedSong}) {
         <audio ref={audio1Ref} controls preload="auto"></audio>
         <audio ref={audio2Ref} controls preload="auto"></audio>
         
-        <p className="nome-som">{selectedSongData.title}</p>
+        <p key={selectedSongData.title} className="nome-som">{selectedSongData.title}</p>
       </div>
     </footer>
   );
