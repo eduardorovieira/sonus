@@ -1,33 +1,39 @@
-function Grid({songs, onSongClick, selectedSong}) {
-    return (
-        <section id="grade-sons">
-            {songs.map(song => {               
-                const songInfo = song.fields;
+function Grid({ songs, onSongClick, selectedSong }) {
+  return (
+    <section id="grade-sons">
+      {songs.map((song) => {
+        const songInfo = song.fields;
 
-                const info = {
+        const info = {
+          title: songInfo.titulo?.stringValue ?? "Titulo desconhecido",
+          category: songInfo.categoria?.stringValue ?? "Categoria desconhecida",
+          image: songInfo.url_capa?.stringValue ?? null,
+          id: song.name?.split("/").pop() ?? null,
+        };
 
-                    title: songInfo.titulo?.stringValue ?? "Titulo desconhecido",
-                    category: songInfo.categoria?.stringValue ?? "Categoria desconhecida",
-                    image: songInfo.url_capa?.stringValue ?? null,
-                    id: song.name?.split('/').pop() ?? null
-                }
+        return (
+          <article
+            key={info.id}
+            className={
+              selectedSong?.name === song.name ? "card card-ativo" : "card"
+            }
+            onClick={() => onSongClick(song)}
+          >
+            <img
+              src={info.image}
+              alt={`Capa de ${info.title}`}
+              className="card-capa"
+            />
 
+            <div className="info">
+              <h3>{info.title}</h3>
+              <span>{info.category}</span>
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  );
+}
 
-                return (
-                    <article key={info.id} className={selectedSong?.name === song.name ? "card card-ativo" : "card"} onClick={() => onSongClick(song)}>
-                        <img 
-                        src={info.image} 
-                        alt={`Capa de ${info.title}`} className="card-capa" />
-
-                        <div className="info">
-                            <h3>{info.title}</h3>
-                            <span>{info.category}</span>
-                        </div>
-                    </article>
-                )
-        })}
-        </section>
-    );
-};
-
-export default Grid
+export default Grid;

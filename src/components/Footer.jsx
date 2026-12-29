@@ -1,8 +1,8 @@
-import { useState, useRef, useEffect } from 'react';
-import PlayButtonIcon from '../icons/PlayButtonIcon';
-import PauseButtonIcon from '../icons/PauseButtonIcon';
+import { useState, useRef, useEffect } from "react";
+import PlayButtonIcon from "../icons/PlayButtonIcon";
+import PauseButtonIcon from "../icons/PauseButtonIcon";
 
-function Footer({ selectedSong}) {
+function Footer({ selectedSong }) {
   // refs para os dois elementos de audio
   const audio1Ref = useRef(null);
   const audio2Ref = useRef(null);
@@ -16,9 +16,10 @@ function Footer({ selectedSong}) {
 
   // dados do som selecionado
   const selectedSongData = {
-    title: selectedSong?.fields?.titulo?.stringValue || "Nenhum som selecionado",
+    title:
+      selectedSong?.fields?.titulo?.stringValue || "Nenhum som selecionado",
     image: selectedSong?.fields?.url_capa?.stringValue || null,
-    audio: selectedSong?.fields?.url_audio?.stringValue || null
+    audio: selectedSong?.fields?.url_audio?.stringValue || null,
   };
 
   // funções para obter a referência do player de áudio ativo e inativo
@@ -62,7 +63,7 @@ function Footer({ selectedSong}) {
   function fadeOut(oldPlayer, newPlayer) {
     let steps = 0;
     const allSteps = 20;
-    
+
     const fadeInterval = setInterval(() => {
       steps++;
       const progress = steps / allSteps;
@@ -73,14 +74,14 @@ function Footer({ selectedSong}) {
       if (steps >= allSteps) {
         oldPlayer.pause();
         oldPlayer.currentTime = 0;
-        
+
         activeAudioRef.current = activeAudioRef.current === 0 ? 1 : 0;
-        
+
         clearInterval(fadeInterval);
         fadeIntervalRef.current = null;
       }
     }, 100);
-    
+
     fadeIntervalRef.current = fadeInterval;
   }
 
@@ -95,13 +96,19 @@ function Footer({ selectedSong}) {
     newPlayer.onloadedmetadata = () => {
       newPlayer.currentTime = 1;
       newPlayer.volume = 0;
-      
-      newPlayer.play().then(() => {
-        setLoopFade(newPlayer);
-        fadeOut(oldPlayer, newPlayer);
-      }).catch((error) => {
-        console.error("Erro no switch de áudio (autoplay bloqueado/abortado):", error);
-      });
+
+      newPlayer
+        .play()
+        .then(() => {
+          setLoopFade(newPlayer);
+          fadeOut(oldPlayer, newPlayer);
+        })
+        .catch((error) => {
+          console.error(
+            "Erro no switch de áudio (autoplay bloqueado/abortado):",
+            error,
+          );
+        });
     };
   }
 
@@ -110,7 +117,10 @@ function Footer({ selectedSong}) {
     player.ontimeupdate = () => {
       const fadeDuration = 3;
 
-      if (player.duration > 0 && player.currentTime >= player.duration - fadeDuration) {
+      if (
+        player.duration > 0 &&
+        player.currentTime >= player.duration - fadeDuration
+      ) {
         player.ontimeupdate = null;
         switchPlayers();
       }
@@ -119,7 +129,6 @@ function Footer({ selectedSong}) {
 
   // função para lidar com o clique no botão de play/pause. Responsável também pela decisão de qual icone mostrar (play ou pause)
   async function handlePlayPause() {
-
     const activeAudio = getActiveAudioRef().current;
 
     if (isPlaying) {
@@ -151,64 +160,66 @@ function Footer({ selectedSong}) {
     let blobUrl = null;
 
     fetch(selectedSongData.audio)
-    .then((resposta) => resposta.blob())
-    .then((blob) => {
-      if (cancelado) return;
-      blobUrl = URL.createObjectURL(blob);
-      audio1.src = blobUrl;
-      audio1.load();
-      return audio1.play();
-    })
-    .then(() => {
-      setIsPlaying(true);
-      setLoopFade(audio1);
-    })
-    .catch((error) => {
-      console.error("Erro ao reproduzir o áudio:", error);
-      setIsPlaying(false);
-    })
-    
+      .then((resposta) => resposta.blob())
+      .then((blob) => {
+        if (cancelado) return;
+        blobUrl = URL.createObjectURL(blob);
+        audio1.src = blobUrl;
+        audio1.load();
+        return audio1.play();
+      })
+      .then(() => {
+        setIsPlaying(true);
+        setLoopFade(audio1);
+      })
+      .catch((error) => {
+        console.error("Erro ao reproduzir o áudio:", error);
+        setIsPlaying(false);
+      });
+
     return () => {
       cancelado = true;
       if (blobUrl) {
         URL.revokeObjectURL(blobUrl);
-      };
+      }
       resetPlayers();
     };
-
   }, [selectedSong]);
 
-    useEffect(() => {
-    if (!('mediaSession' in navigator) || !selectedSong) return;
+  useEffect(() => {
+    if (!("mediaSession" in navigator) || !selectedSong) return;
 
     navigator.mediaSession.metadata = new MediaMetadata({
       title: selectedSongData.title,
-      artist: 'SONUS',
-      artwork: selectedSongData.image ? [{ src: selectedSongData.image, sizes: '512x512', type: 'image/png' }] : []
-  });
+      artist: "SONUS",
+      artwork: selectedSongData.image
+        ? [{ src: selectedSongData.image, sizes: "512x512", type: "image/png" }]
+        : [],
+    });
 
-    navigator.mediaSession.setActionHandler('play', handlePlayPause);
-    navigator.mediaSession.setActionHandler('pause', handlePlayPause);
-
-}, [selectedSong]);
+    navigator.mediaSession.setActionHandler("play", handlePlayPause);
+    navigator.mediaSession.setActionHandler("pause", handlePlayPause);
+  }, [selectedSong]);
 
   //conteudo html do footer
   return (
     <footer className={selectedSong === null ? "oculto" : ""}>
       <div className="footer-content">
-        <button 
-          className="play-button" 
-          type="button" 
-          style={{ backgroundImage: `url(${selectedSongData.image})` }} 
+        <button
+          className="play-button"
+          type="button"
+          style={{ backgroundImage: `url(${selectedSongData.image})` }}
           onClick={handlePlayPause}
         >
           {isPlaying ? <PauseButtonIcon /> : <PlayButtonIcon />}
         </button>
-        
+
         <audio ref={audio1Ref} preload="auto"></audio>
         <audio ref={audio2Ref} preload="auto"></audio>
-        
-        <p key={selectedSongData.title} className="nome-som">{selectedSongData.title}</p>
+
+        <p key={selectedSongData.title} className="nome-som">
+          {selectedSongData.title}
+        </p>
       </div>
     </footer>
   );
