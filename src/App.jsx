@@ -1,6 +1,6 @@
 import { useState, useEffect, useLayoutEffect } from "react";
 import Footer from "./components/Footer";
-import Header from "./components/header/header";
+import Header from "./components/header/Header";
 import Grid from "./components/Grid";
 
 function App() {
