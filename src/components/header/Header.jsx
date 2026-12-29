@@ -1,7 +1,7 @@
-import nebula from "../assets/nebula.png";
+import nebula from "../../assets/nebula.png";
 import NavBar from "./NavBar";
-import DarkModeIcon from "../icons/DarkModeIcon";
-import LightModeIcon from "../icons/LightModeIcon";
+import DarkModeIcon from "../../icons/DarkModeIcon";
+import LightModeIcon from "../../icons/LightModeIcon";
 
 function Header({
   theme,
@@ -9,6 +9,7 @@ function Header({
   termoBusca,
   onBuscar,
   filterSongsByCategory,
+  categories,
 }) {
   return (
     <header>
@@ -30,6 +31,7 @@ function Header({
         termoBusca={termoBusca}
         onBuscar={onBuscar}
         filterSongsByCategory={filterSongsByCategory}
+        categories={categories}
       />
     </header>
   );

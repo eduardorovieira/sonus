@@ -1,4 +1,4 @@
-import DeleteButton from "../icons/DeleteButton";
+import DeleteButton from "../../icons/DeleteButton";
 function Search({ termoBusca, onBuscar }) {
   return (
     <div id="searchBox">

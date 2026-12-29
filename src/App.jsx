@@ -1,6 +1,6 @@
 import { useState, useEffect, useLayoutEffect } from "react";
 import Footer from "./components/Footer";
-import Header from "./components/Header";
+import Header from "./components/header/header";
 import Grid from "./components/Grid";
 
 function App() {
@@ -18,6 +18,17 @@ function App() {
   const [selectedSong, setSelectedSong] = useState(null);
   const [termoBusca, setTermoBusca] = useState("");
   const [categoriaAtual, setCategoriaAtual] = useState("Todos");
+
+  const categories = [
+    "Todos",
+    ...new Set(
+      allSongs
+        .map((song) => song.fields.categoria?.stringValue)
+        .filter(Boolean),
+    ),
+  ];
+
+  console.log(categories)
 
   function filterSongsByCategory(category) {
     setCategoriaAtual(category);
@@ -37,7 +48,6 @@ function App() {
         const data = await response.json();
         if (data.documents) {
           setAllSongs(data.documents);
-          console.log(data.documents);
           setFilteredSongs(data.documents);
         }
       } catch (error) {
@@ -82,6 +92,7 @@ function App() {
         filterSongsByCategory={filterSongsByCategory}
         termoBusca={termoBusca}
         onBuscar={setTermoBusca}
+        categories={categories}
       />
       <Grid
         songs={filteredSongs}
