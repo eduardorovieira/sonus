@@ -114,7 +114,7 @@ nav {
 
   #searchBox {
     display: flex;
-    gap: 0.5em;
+
     grid-column: 1/-1;
     position: relative;
 
@@ -129,22 +129,30 @@ nav {
       align-items: center;
       justify-content: center;
     }
-  }
-  #searchInput {
-    width: 100%;
-    cursor: text;
-    margin-right: 0px;
-    padding: 0;
-    background-color: var(--cor-standard);
-    color: var(--texto-standard);
-    border: none;
-    padding: 10px 15px;
-    cursor: pointer;
-    border-radius: var(--canto-arredondado-interno);
-    transition:
-      background-color 0.8s,
-      color 0.8s;
-    font-size: var(--tamanho-fonte-padrao);
+
+    #searchInput {
+      width: 100%;
+      cursor: text;
+      margin-right: 0px;
+      padding: 0;
+      background-color: var(--cor-standard);
+      color: var(--texto-standard);
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: var(--canto-arredondado-interno);
+      transition:
+        background-color 0.8s,
+        color 0.8s;
+      font-size: var(--tamanho-fonte-padrao);
+      border: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    #searchInput:focus {
+      border-color: var(--cor-destaque);
+      outline: none;
+    }
   }
 
   button {

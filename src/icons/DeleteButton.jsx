@@ -5,7 +5,7 @@ function DeleteButton() {
       height="14"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="currentColor"
+      stroke="#e3e3e3"
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
