@@ -29,7 +29,7 @@ function App() {
   ];
 
   console.log(categories)
-
+//
   function filterSongsByCategory(category) {
     setCategoriaAtual(category);
   }
